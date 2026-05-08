@@ -1,0 +1,62 @@
+{
+  "nav": {
+    "members": "Members",
+    "newCard": "New Card",
+    "rewards": "Rewards",
+    "terminal": "Terminal",
+    "notifs": "Notifs",
+    "settings": "Settings",
+    "signIn": "Sign in",
+    "signOut": "Sign out"
+  },
+  "landing": {
+    "badge": "Loyalty Management Platform",
+    "headline1": "Build lasting",
+    "headline2": "customer loyalty.",
+    "sub": "Manage digital loyalty cards, track points, send rewards, and grow your customer base — all from one powerful dashboard.",
+    "ctaBtn": "Access Dashboard",
+    "learnMore": "Learn more",
+    "preview": {
+      "title": "Dashboard",
+      "members": "Members",
+      "pointsIssued": "Points Issued",
+      "retention": "Retention",
+      "monthlyGrowth": "Monthly Growth"
+    },
+    "features": {
+      "tag": "Features",
+      "title": "Everything you need to retain customers",
+      "i0": { "title": "Digital Cards", "desc": "Issue branded loyalty cards with Apple & Google Wallet integration. No physical cards needed." },
+      "i1": { "title": "Point Tracking", "desc": "Award and redeem points instantly. Track balances, history, and top earners from one view." },
+      "i2": { "title": "Rewards Programs", "desc": "Define custom rewards with point costs. Customers redeem directly from the POS terminal." },
+      "i3": { "title": "Push Notifications", "desc": "Send targeted promotions and announcements directly to your members' lock screens." },
+      "i4": { "title": "POS Terminal", "desc": "Scan QR codes, look up members, and process transactions from any device. No hardware required." },
+      "i5": { "title": "Business Settings", "desc": "Customize your brand, program name, and colors. Full white-label support for your business." }
+    },
+    "steps": {
+      "tag": "How it works",
+      "title": "Up and running in minutes",
+      "s0": { "title": "Create your program", "desc": "Set up your loyalty program name, colors, and point rules." },
+      "s1": { "title": "Issue digital cards", "desc": "Share the signup link. Customers get their card in Apple or Google Wallet." },
+      "s2": { "title": "Reward every visit", "desc": "Use the POS terminal to scan, add points, and redeem rewards from any device." },
+      "s3": { "title": "Grow with real data", "desc": "Monitor retention, send push notifications, and adjust your program based on customer behavior." }
+    },
+    "ctaSection": {
+      "title": "Ready to grow your loyalty program?",
+      "sub": "Sign in and start managing your members in minutes.",
+      "btn": "Go to Dashboard"
+    },
+    "footerTagline": "Copyright 2026 all rights reserved · Made with 💚 by Kevin Lupera."
+  },
+  "login": {
+    "title": "Sign in",
+    "sub": "Access your loyalty dashboard",
+    "userLabel": "Username",
+    "passLabel": "Password",
+    "userPlaceholder": "admin",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "back": "← Back to home",
+    "invalidCredentials": "Invalid credentials"
+  }
+}

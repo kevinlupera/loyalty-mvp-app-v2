@@ -1,0 +1,19 @@
+CREATE TABLE IF NOT EXISTS cards (
+  objectId TEXT PRIMARY KEY,
+  data     TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS rewards (
+  id   TEXT PRIMARY KEY,
+  data TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS notifications (
+  id   TEXT PRIMARY KEY,
+  data TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS settings (
+  key  TEXT PRIMARY KEY,
+  data TEXT NOT NULL
+);

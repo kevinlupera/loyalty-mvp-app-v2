@@ -1,0 +1,34 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "loyalty-mvp-app",
+	"compatibility_date": "2026-04-27",
+	"pages_build_output_dir": "./dist",
+	"observability": {
+		"enabled": true
+	},
+	"upload_source_maps": true,
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "loyalty-db",
+			"database_id": "3183fd50-8d9c-48e9-9003-95ecae03abaf"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "R2",
+			"bucket_name": "loyalty-qr"
+		}
+	],
+	"vars": {
+		"GOOGLE_ISSUER_ID": "3388000000023101552",
+		"ALLOWED_ORIGIN": "https://loyalty-mvp-app.pages.dev"
+	}
+}

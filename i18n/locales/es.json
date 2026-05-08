@@ -1,0 +1,62 @@
+{
+  "nav": {
+    "members": "Miembros",
+    "newCard": "Nueva Tarjeta",
+    "rewards": "Premios",
+    "terminal": "Terminal",
+    "notifs": "Notifs",
+    "settings": "Configuración",
+    "signIn": "Iniciar sesión",
+    "signOut": "Cerrar sesión"
+  },
+  "landing": {
+    "badge": "Plataforma de Fidelización",
+    "headline1": "Construye fidelización",
+    "headline2": "duradera.",
+    "sub": "Administra tarjetas de lealtad digitales, rastrea puntos, envía premios y haz crecer tu base de clientes — todo desde un potente panel de control.",
+    "ctaBtn": "Acceder al Panel",
+    "learnMore": "Saber más",
+    "preview": {
+      "title": "Panel",
+      "members": "Miembros",
+      "pointsIssued": "Puntos Emitidos",
+      "retention": "Retención",
+      "monthlyGrowth": "Crecimiento Mensual"
+    },
+    "features": {
+      "tag": "Características",
+      "title": "Todo lo que necesitas para retener clientes",
+      "i0": { "title": "Tarjetas Digitales", "desc": "Emite tarjetas de fidelización con integración para Apple y Google Wallet. Sin tarjetas físicas necesarias." },
+      "i1": { "title": "Seguimiento de Puntos", "desc": "Otorga y canjea puntos al instante. Rastrea saldos, historial y los mejores clientes en una sola vista." },
+      "i2": { "title": "Programas de Premios", "desc": "Define premios personalizados con costo en puntos. Los clientes los canjean directamente desde la terminal POS." },
+      "i3": { "title": "Notificaciones Push", "desc": "Envía promociones y anuncios dirigidos directamente a la pantalla de bloqueo de tus miembros." },
+      "i4": { "title": "Terminal POS", "desc": "Escanea códigos QR, busca miembros y procesa transacciones desde cualquier dispositivo. Sin hardware adicional." },
+      "i5": { "title": "Configuración del Negocio", "desc": "Personaliza tu marca, nombre del programa y colores. Soporte white-label completo para tu negocio." }
+    },
+    "steps": {
+      "tag": "Cómo funciona",
+      "title": "En marcha en minutos",
+      "s0": { "title": "Crea tu programa", "desc": "Configura nombre, colores y reglas de puntos de tu programa de fidelización." },
+      "s1": { "title": "Emite tarjetas digitales", "desc": "Comparte el enlace de registro. Los clientes obtienen su tarjeta en Apple o Google Wallet." },
+      "s2": { "title": "Premia en cada visita", "desc": "Usa el terminal POS para escanear, sumar puntos y canjear premios desde cualquier dispositivo." },
+      "s3": { "title": "Crece con datos reales", "desc": "Monitorea retención, envía notificaciones push y ajusta tu programa según el comportamiento de tus clientes." }
+    },
+    "ctaSection": {
+      "title": "¿Listo para hacer crecer tu programa de fidelización?",
+      "sub": "Inicia sesión y comienza a gestionar tus miembros en minutos.",
+      "btn": "Ir al Panel"
+    },
+    "footerTagline": "Copyright 2026 all rights reserved · Hecho con 💚 por Kevin Lupera."
+  },
+  "login": {
+    "title": "Iniciar sesión",
+    "sub": "Accede a tu panel de fidelización",
+    "userLabel": "Usuario",
+    "passLabel": "Contraseña",
+    "userPlaceholder": "admin",
+    "submit": "Iniciar sesión",
+    "submitting": "Iniciando sesión…",
+    "back": "← Volver al inicio",
+    "invalidCredentials": "Credenciales inválidas"
+  }
+}

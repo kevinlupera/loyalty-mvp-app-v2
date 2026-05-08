@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0C0C12;
+      font-family: "Inter", sans-serif;
+      color: #F2EDE6;
+    }
+
+    /* ── Scene base ── */
+    .scene {
+      position: absolute;
+      top: 0; left: 0;
+      width: 1920px; height: 1080px;
+      overflow: hidden;
+    }
+    #s1 { z-index: 1; background: #0C0C12; }
+    #s2 { z-index: 2; background: #0C0C12; opacity: 0; }
+    #s3 { z-index: 3; background: #0C0C12; opacity: 0; }
+    #s4 { z-index: 4; background: #0C0C12; opacity: 0; }
+    #s5 { z-index: 5; background: #0C0C12; opacity: 0; }
+
+    /* ── Content wrappers ── */
+    .sc {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      padding: 100px 160px;
+      gap: 28px;
+    }
+
+    .sc-side {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 100px;
+      width: 100%;
+      height: 100%;
+      padding: 100px 160px;
+    }
+
+    /* ── Decoratives ── */
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .ghost-word {
+      position: absolute;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.05em;
+      pointer-events: none;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* ════════════════════════
+       SCENE 1 — Hook
+    ════════════════════════ */
+    #s1-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #F5A623;
+    }
+    #s1-title {
+      font-size: 200px;
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      color: #F2EDE6;
+      line-height: 0.84;
+    }
+    #s1-rule {
+      width: 120px;
+      height: 4px;
+      background: #F5A623;
+      border-radius: 2px;
+    }
+    #s1-sub {
+      font-size: 44px;
+      font-weight: 300;
+      color: rgba(242,237,230,0.58);
+      letter-spacing: -0.02em;
+      max-width: 860px;
+    }
+    #s1-tech {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(242,237,230,0.22);
+    }
+
+    /* ════════════════════════
+       SCENE 2 — Members
+    ════════════════════════ */
+    #s2-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #F5A623;
+    }
+    #s2-heading {
+      font-size: 72px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #F2EDE6;
+      line-height: 1.0;
+    }
+    .stats-grid {
+      display: flex;
+      gap: 0;
+    }
+    .stat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      padding: 28px 32px;
+      border: 1px solid rgba(255,255,255,0.07);
+      background: rgba(255,255,255,0.025);
+    }
+    .stat-box:first-child { border-radius: 12px 0 0 12px; }
+    .stat-box:last-child  { border-radius: 0 12px 12px 0; }
+    .stat-box + .stat-box { border-left: none; }
+    .stat-num {
+      font-size: 60px;
+      font-weight: 200;
+      letter-spacing: -0.04em;
+      color: #F2EDE6;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .stat-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(242,237,230,0.32);
+    }
+    .card-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.02);
+    }
+    .card-row-mock {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .card-row-mock:last-child { border-bottom: none; }
+    .avatar-dot {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800; color: white;
+      flex-shrink: 0;
+    }
+    .cr-info { flex: 1; }
+    .cr-name { font-size: 18px; font-weight: 600; color: #F2EDE6; }
+    .cr-prog { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(242,237,230,0.32); margin-top: 3px; }
+    .cr-right { text-align: right; }
+    .cr-pts { font-size: 28px; font-weight: 200; color: #F5A623; font-variant-numeric: tabular-nums; line-height: 1; }
+    .cr-pts-lbl { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(242,237,230,0.28); margin-top: 2px; }
+
+    /* ════════════════════════
+       SCENE 3 — Wallet
+    ════════════════════════ */
+    #s3-left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    #s3-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #F5A623;
+    }
+    #s3-heading {
+      font-size: 66px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #F2EDE6;
+      line-height: 1.06;
+      max-width: 620px;
+    }
+    #s3-sub {
+      font-size: 22px;
+      font-weight: 300;
+      color: rgba(242,237,230,0.5);
+      max-width: 520px;
+      line-height: 1.65;
+    }
+    #s3-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 32px;
+      background: #F5A623;
+      color: #0C0C12;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 8px;
+      width: fit-content;
+    }
+    #s3-gicon {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: conic-gradient(#4285F4 0deg 90deg, #34A853 90deg 180deg, #FBBC05 180deg 270deg, #EA4335 270deg 360deg);
+      flex-shrink: 0;
+    }
+    #s3-card {
+      width: 560px;
+      height: 354px;
+      border-radius: 20px;
+      background: linear-gradient(140deg, #1a3a5c 0%, #0f2340 55%, #080e1f 100%);
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.09);
+      flex-shrink: 0;
+    }
+    .wc-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .wc-brand { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.45); }
+    .wc-glogo {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: conic-gradient(#4285F4 0deg 90deg, #34A853 90deg 180deg, #FBBC05 180deg 270deg, #EA4335 270deg 360deg);
+    }
+    .wc-mid {}
+    .wc-name { font-size: 26px; font-weight: 700; color: white; }
+    .wc-prog { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.38); margin-top: 5px; }
+    .wc-bottom {}
+    .wc-pts-row { display: flex; align-items: baseline; gap: 10px; }
+    .wc-pts-val { font-size: 52px; font-weight: 200; color: #F5A623; font-variant-numeric: tabular-nums; line-height: 1; }
+    .wc-pts-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+    .wc-bar { height: 3px; background: rgba(245,166,35,0.22); border-radius: 2px; margin-top: 12px; position: relative; }
+    .wc-bar-fill { position: absolute; left: 0; top: 0; height: 100%; width: 65%; background: #F5A623; border-radius: 2px; }
+
+    /* ════════════════════════
+       SCENE 4 — Rewards
+    ════════════════════════ */
+    #s4-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #F5A623;
+    }
+    #s4-heading {
+      font-size: 72px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #F2EDE6;
+      line-height: 1.0;
+    }
+    .rewards-grid {
+      display: flex;
+      gap: 20px;
+    }
+    .reward-card {
+      flex: 1;
+      padding: 40px 36px;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.025);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .reward-icon { font-size: 42px; line-height: 1; }
+    .reward-name { font-size: 26px; font-weight: 700; color: #F2EDE6; }
+    .reward-desc { font-size: 15px; color: rgba(242,237,230,0.42); font-weight: 400; line-height: 1.5; }
+    .reward-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 16px;
+      background: rgba(245,166,35,0.10);
+      border: 1px solid rgba(245,166,35,0.22);
+      border-radius: 6px;
+      color: #F5A623;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      width: fit-content;
+      margin-top: auto;
+    }
+    #s4-chips {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .feature-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.03);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(242,237,230,0.45);
+    }
+    .chip-dot { color: #F5A623; font-size: 16px; line-height: 1; }
+
+    /* ════════════════════════
+       SCENE 5 — CTA
+    ════════════════════════ */
+    #s5-sup {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #F5A623;
+    }
+    #s5-title {
+      font-size: 150px;
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      color: #F2EDE6;
+      line-height: 0.88;
+    }
+    #s5-sub {
+      font-size: 32px;
+      font-weight: 300;
+      color: rgba(242,237,230,0.42);
+      letter-spacing: -0.01em;
+    }
+    #s5-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 24px 48px;
+      background: #F5A623;
+      color: #0C0C12;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div
+    id="root"
+    data-composition-id="main"
+    data-width="1920"
+    data-height="1080"
+    data-start="0"
+    data-duration="27"
+  >
+
+    <!-- ══════════════════════════════════
+         SCENE 1 — Hook
+    ══════════════════════════════════ -->
+    <div id="s1" class="scene">
+      <div
+        id="s1-glow"
+        class="glow-orb"
+        style="width:900px;height:900px;background:radial-gradient(circle,rgba(245,166,35,0.11) 0%,transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);"
+      ></div>
+
+      <div class="sc">
+        <div id="s1-label">Loyalty App</div>
+        <div id="s1-title">LOYALTY EC</div>
+        <div id="s1-rule"></div>
+        <div id="s1-sub">Tu programa de lealtad. Su wallet digital.</div>
+        <div id="s1-tech">Google Wallet - Apple wallet coming soon!</div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         SCENE 2 — Members
+    ══════════════════════════════════ -->
+    <div id="s2" class="scene">
+      <div
+        id="s2-glow"
+        class="glow-orb"
+        style="width:600px;height:600px;background:radial-gradient(circle,rgba(245,166,35,0.08) 0%,transparent 70%);top:60%;left:15%;transform:translate(-50%,-50%);"
+      ></div>
+
+      <div class="sc" style="gap:22px;">
+        <div id="s2-eyebrow">Gestión de Miembros</div>
+        <div id="s2-heading">Todos tus clientes, en un lugar.</div>
+
+        <div id="s2-stats" class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num" id="s2-n1">0</div>
+            <div class="stat-lbl">Total Miembros</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="s2-n2">0</div>
+            <div class="stat-lbl">Puntos Emitidos</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="s2-n3">0</div>
+            <div class="stat-lbl">Puntos Promedio</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="s2-n4">0</div>
+            <div class="stat-lbl">Balance Máximo</div>
+          </div>
+        </div>
+
+        <div id="s2-cards" class="card-rows">
+          <div class="card-row-mock" id="s2-r1">
+            <div class="avatar-dot" style="background:#2563eb;">A</div>
+            <div class="cr-info">
+              <div class="cr-name">Ana García</div>
+              <div class="cr-prog">Gold Member</div>
+            </div>
+            <div class="cr-right">
+              <div class="cr-pts" id="cr-pts1">0</div>
+              <div class="cr-pts-lbl">pts</div>
+            </div>
+          </div>
+          <div class="card-row-mock" id="s2-r2">
+            <div class="avatar-dot" style="background:#16a34a;">C</div>
+            <div class="cr-info">
+              <div class="cr-name">Carlos López</div>
+              <div class="cr-prog">Silver Member</div>
+            </div>
+            <div class="cr-right">
+              <div class="cr-pts" id="cr-pts2">0</div>
+              <div class="cr-pts-lbl">pts</div>
+            </div>
+          </div>
+          <div class="card-row-mock" id="s2-r3">
+            <div class="avatar-dot" style="background:#dc2626;">M</div>
+            <div class="cr-info">
+              <div class="cr-name">María Torres</div>
+              <div class="cr-prog">Bronze Member</div>
+            </div>
+            <div class="cr-right">
+              <div class="cr-pts" id="cr-pts3">0</div>
+              <div class="cr-pts-lbl">pts</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         SCENE 3 — Google Wallet
+    ══════════════════════════════════ -->
+    <div id="s3" class="scene">
+      <div
+        id="s3-glow"
+        class="glow-orb"
+        style="width:700px;height:700px;background:radial-gradient(circle,rgba(245,166,35,0.09) 0%,transparent 65%);top:50%;left:62%;transform:translate(-50%,-50%);"
+      ></div>
+
+      <div class="sc-side">
+        <div id="s3-left">
+          <div id="s3-eyebrow">Google Wallet</div>
+          <div id="s3-heading">Tarjeta digital en el bolsillo.</div>
+          <div id="s3-sub">
+            Cada miembro lleva su tarjeta de lealtad directamente en su teléfono. Sin app extra.
+          </div>
+          <div id="s3-btn">
+            <div id="s3-gicon"></div>
+            Añadir a Google Wallet
+          </div>
+        </div>
+
+        <div id="s3-card">
+          <div class="wc-top">
+            <div class="wc-brand">Café San Luis</div>
+            <div class="wc-glogo"></div>
+          </div>
+          <div class="wc-mid">
+            <div class="wc-name">Ana García</div>
+            <div class="wc-prog">Gold Member</div>
+          </div>
+          <div class="wc-bottom">
+            <div class="wc-pts-row">
+              <div class="wc-pts-val">2,340</div>
+              <div class="wc-pts-lbl">Puntos</div>
+            </div>
+            <div class="wc-bar">
+              <div class="wc-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         SCENE 4 — Rewards
+    ══════════════════════════════════ -->
+    <div id="s4" class="scene">
+      <div
+        id="s4-glow"
+        class="glow-orb"
+        style="width:700px;height:700px;background:radial-gradient(circle,rgba(245,166,35,0.10) 0%,transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);"
+      ></div>
+
+      <div class="sc" style="gap:28px;">
+        <div id="s4-eyebrow">Sistema de Recompensas</div>
+        <div id="s4-heading">Canjea. Recompensa. Fideliza.</div>
+
+        <div id="s4-rewards" class="rewards-grid">
+          <div class="reward-card" id="s4-rc1">
+            <div class="reward-icon">☕</div>
+            <div class="reward-name">Café Gratis</div>
+            <div class="reward-desc">Un café de tu elección, sin costo adicional.</div>
+            <div class="reward-badge">500 pts</div>
+          </div>
+          <div class="reward-card" id="s4-rc2">
+            <div class="reward-icon">🎁</div>
+            <div class="reward-name">10% Descuento</div>
+            <div class="reward-desc">Descuento en tu próxima compra.</div>
+            <div class="reward-badge">1,000 pts</div>
+          </div>
+          <div class="reward-card" id="s4-rc3">
+            <div class="reward-icon">⭐</div>
+            <div class="reward-name">Producto Premium</div>
+            <div class="reward-desc">Acceso a productos exclusivos del menú.</div>
+            <div class="reward-badge">2,500 pts</div>
+          </div>
+        </div>
+
+        <div id="s4-chips">
+          <div class="feature-chip"><span class="chip-dot">✓</span> Canjear con un click</div>
+          <div class="feature-chip"><span class="chip-dot">✓</span> Puntos en tiempo real</div>
+          <div class="feature-chip"><span class="chip-dot">✓</span> Historial completo</div>
+          <div class="feature-chip"><span class="chip-dot">✓</span> Multi-idioma</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         SCENE 5 — CTA
+    ══════════════════════════════════ -->
+    <div id="s5" class="scene">
+      <div
+        id="s5-glow"
+        class="glow-orb"
+        style="width:1100px;height:1100px;background:radial-gradient(circle,rgba(245,166,35,0.13) 0%,transparent 58%);top:50%;left:50%;transform:translate(-50%,-50%);"
+      ></div>
+
+      <div class="sc">
+        <div id="s5-sup">Loyalty MVP App</div>
+        <div id="s5-title">Empieza hoy.</div>
+        <div id="s5-sub">Gratis. Sin límites. Listo en minutos.</div>
+        <div id="s5-btn">
+          Crear programa
+          <span style="font-size:22px;">→</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- #root -->
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    var tl = gsap.timeline({ paused: true });
+
+    // ── Transition anchor points ──
+    var T1 = 5.0;   // s1 → s2
+    var T2 = 10.2;  // s2 → s3
+    var T3 = 15.8;  // s3 → s4
+    var T4 = 21.2;  // s4 → s5
+
+    // ══════════════════════════════════════
+    // SCENE 1 — Entrances
+    // ══════════════════════════════════════
+    tl.from("#s1-glow",  { scale: 0.2, opacity: 0, duration: 2.5, ease: "power2.out" }, 0.1);
+    tl.from("#s1-ghost", { x: 80, opacity: 0, duration: 1.8, ease: "power1.out" }, 0.3);
+    tl.from("#s1-label", { y: 18, opacity: 0, duration: 0.45, ease: "expo.out" }, 0.25);
+    tl.from("#s1-title", { y: 90, opacity: 0, duration: 0.70, ease: "power4.out" }, 0.42);
+    tl.from("#s1-rule",  { scaleX: 0, duration: 0.50, ease: "expo.out", transformOrigin: "left center" }, 0.95);
+    tl.from("#s1-sub",   { y: 28, opacity: 0, duration: 0.55, ease: "power3.out" }, 1.05);
+    tl.from("#s1-tech",  { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.35);
+
+    // Ambient glow breathing — s1
+    tl.to("#s1-glow", { scale: 1.18, duration: 2.0, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.8);
+
+    // ══════════════════════════════════════
+    // TRANSITION 1: s1 → s2 (blur crossfade)
+    // ══════════════════════════════════════
+    tl.to("#s1",   { filter: "blur(10px)", scale: 1.03, opacity: 0, duration: 0.5, ease: "power2.inOut" }, T1);
+    tl.fromTo("#s2",
+      { filter: "blur(10px)", scale: 0.97, opacity: 0 },
+      { filter: "blur(0px)",  scale: 1.0,  opacity: 1, duration: 0.5, ease: "power2.inOut" },
+    T1 + 0.1);
+
+    // ══════════════════════════════════════
+    // SCENE 2 — Entrances
+    // ══════════════════════════════════════
+    var s2s = T1 + 0.3;
+    tl.from("#s2-glow",    { scale: 0.3, opacity: 0, duration: 1.8, ease: "power2.out" }, s2s);
+    tl.from("#s2-eyebrow", { y: 15, opacity: 0, duration: 0.44, ease: "expo.out" }, s2s);
+    tl.from("#s2-heading", { y: 48, opacity: 0, duration: 0.62, ease: "power4.out" }, s2s + 0.14);
+    tl.from("#s2-stats",   { y: 28, opacity: 0, duration: 0.52, ease: "power3.out" }, s2s + 0.34);
+    tl.from("#s2-r1",      { x: -32, opacity: 0, duration: 0.44, ease: "expo.out"  }, s2s + 0.55);
+    tl.from("#s2-r2",      { x: -32, opacity: 0, duration: 0.44, ease: "power3.out" }, s2s + 0.70);
+    tl.from("#s2-r3",      { x: -32, opacity: 0, duration: 0.44, ease: "back.out(1.4)" }, s2s + 0.85);
+
+    // Counter animations
+    var cv = { n1: 0, n2: 0, n3: 0, n4: 0, p1: 0, p2: 0, p3: 0 };
+    tl.to(cv, {
+      n1: 247, n2: 12450, n3: 50, n4: 2340,
+      p1: 2340, p2: 890, p3: 450,
+      duration: 1.6, ease: "power2.out",
+      onUpdate: function() {
+        var e;
+        e = document.getElementById('s2-n1'); if (e) e.textContent = Math.round(cv.n1).toLocaleString('es');
+        e = document.getElementById('s2-n2'); if (e) e.textContent = Math.round(cv.n2).toLocaleString('es');
+        e = document.getElementById('s2-n3'); if (e) e.textContent = Math.round(cv.n3).toLocaleString('es');
+        e = document.getElementById('s2-n4'); if (e) e.textContent = Math.round(cv.n4).toLocaleString('es');
+        e = document.getElementById('cr-pts1'); if (e) e.textContent = Math.round(cv.p1).toLocaleString('es');
+        e = document.getElementById('cr-pts2'); if (e) e.textContent = Math.round(cv.p2).toLocaleString('es');
+        e = document.getElementById('cr-pts3'); if (e) e.textContent = Math.round(cv.p3).toLocaleString('es');
+      }
+    }, s2s + 0.4);
+
+    // Ambient glow — s2
+    tl.to("#s2-glow", { scale: 1.25, duration: 2.0, ease: "sine.inOut", yoyo: true, repeat: 1 }, s2s + 0.5);
+
+    // ══════════════════════════════════════
+    // TRANSITION 2: s2 → s3
+    // ══════════════════════════════════════
+    tl.to("#s2",   { filter: "blur(10px)", scale: 1.03, opacity: 0, duration: 0.5, ease: "power2.inOut" }, T2);
+    tl.fromTo("#s3",
+      { filter: "blur(10px)", scale: 0.97, opacity: 0 },
+      { filter: "blur(0px)",  scale: 1.0,  opacity: 1, duration: 0.5, ease: "power2.inOut" },
+    T2 + 0.1);
+
+    // ══════════════════════════════════════
+    // SCENE 3 — Entrances
+    // ══════════════════════════════════════
+    var s3s = T2 + 0.3;
+    tl.from("#s3-glow",    { scale: 0.3, opacity: 0, duration: 1.8, ease: "power2.out" }, s3s);
+    tl.from("#s3-eyebrow", { y: 15, opacity: 0, duration: 0.44, ease: "expo.out" }, s3s);
+    tl.from("#s3-heading", { y: 40, opacity: 0, duration: 0.62, ease: "power4.out" }, s3s + 0.14);
+    tl.from("#s3-sub",     { y: 24, opacity: 0, duration: 0.50, ease: "power3.out" }, s3s + 0.34);
+    tl.from("#s3-btn",     { y: 18, opacity: 0, duration: 0.44, ease: "expo.out" }, s3s + 0.54);
+    tl.from("#s3-card",    { x: 70, opacity: 0, duration: 0.68, ease: "power3.out" }, s3s + 0.22);
+
+    // Subtle card float (2 cycles × 2s = 4s, scene holds ~5.5s)
+    tl.to("#s3-card", { y: -14, duration: 2.0, ease: "sine.inOut", yoyo: true, repeat: 1 }, s3s + 0.9);
+
+    // Ambient glow — s3
+    tl.to("#s3-glow", { scale: 1.22, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, s3s + 0.4);
+
+    // ══════════════════════════════════════
+    // TRANSITION 3: s3 → s4
+    // ══════════════════════════════════════
+    tl.to("#s3",   { filter: "blur(10px)", scale: 1.03, opacity: 0, duration: 0.5, ease: "power2.inOut" }, T3);
+    tl.fromTo("#s4",
+      { filter: "blur(10px)", scale: 0.97, opacity: 0 },
+      { filter: "blur(0px)",  scale: 1.0,  opacity: 1, duration: 0.5, ease: "power2.inOut" },
+    T3 + 0.1);
+
+    // ══════════════════════════════════════
+    // SCENE 4 — Entrances
+    // ══════════════════════════════════════
+    var s4s = T3 + 0.3;
+    tl.from("#s4-glow",    { scale: 0.3, opacity: 0, duration: 1.8, ease: "power2.out" }, s4s);
+    tl.from("#s4-eyebrow", { y: 15, opacity: 0, duration: 0.44, ease: "expo.out" }, s4s);
+    tl.from("#s4-heading", { y: 48, opacity: 0, duration: 0.62, ease: "power4.out" }, s4s + 0.14);
+    tl.from("#s4-rc1",     { y: 40, opacity: 0, duration: 0.50, ease: "power3.out"   }, s4s + 0.34);
+    tl.from("#s4-rc2",     { y: 40, opacity: 0, duration: 0.50, ease: "expo.out"     }, s4s + 0.50);
+    tl.from("#s4-rc3",     { y: 40, opacity: 0, duration: 0.50, ease: "back.out(1.5)" }, s4s + 0.66);
+    tl.from("#s4-chips",   { y: 18, opacity: 0, duration: 0.44, ease: "power2.out" }, s4s + 0.88);
+
+    // Ambient glow — s4
+    tl.to("#s4-glow", { scale: 1.20, duration: 2.0, ease: "sine.inOut", yoyo: true, repeat: 1 }, s4s + 0.5);
+
+    // ══════════════════════════════════════
+    // TRANSITION 4: s4 → s5
+    // ══════════════════════════════════════
+    tl.to("#s4",   { filter: "blur(10px)", scale: 1.03, opacity: 0, duration: 0.5, ease: "power2.inOut" }, T4);
+    tl.fromTo("#s5",
+      { filter: "blur(10px)", scale: 0.97, opacity: 0 },
+      { filter: "blur(0px)",  scale: 1.0,  opacity: 1, duration: 0.5, ease: "power2.inOut" },
+    T4 + 0.1);
+
+    // ══════════════════════════════════════
+    // SCENE 5 — Entrances
+    // ══════════════════════════════════════
+    var s5s = T4 + 0.3;
+    tl.from("#s5-glow",  { scale: 0.25, opacity: 0, duration: 2.5, ease: "power2.out" }, s5s);
+    tl.from("#s5-sup",   { y: 16, opacity: 0, duration: 0.44, ease: "expo.out"   }, s5s);
+    tl.from("#s5-title", { y: 65, opacity: 0, duration: 0.70, ease: "power4.out" }, s5s + 0.18);
+    tl.from("#s5-sub",   { y: 28, opacity: 0, duration: 0.52, ease: "power3.out" }, s5s + 0.44);
+    tl.from("#s5-btn",   { y: 22, opacity: 0, scale: 0.94, duration: 0.52, ease: "expo.out" }, s5s + 0.66);
+
+    // Ambient glow breathing — s5
+    tl.to("#s5-glow", { scale: 1.15, duration: 2.0, ease: "sine.inOut", yoyo: true, repeat: 1 }, s5s + 1.0);
+
+    // Final fade-out (scene 5 only — permitted)
+    var fadeOut = 25.5;
+    tl.to("#s5-sup",   { opacity: 0, y: -18, duration: 0.7, ease: "power2.in" }, fadeOut);
+    tl.to("#s5-title", { opacity: 0, y: -22, duration: 0.7, ease: "power2.in" }, fadeOut + 0.08);
+    tl.to("#s5-sub",   { opacity: 0, y: -16, duration: 0.65, ease: "power2.in" }, fadeOut + 0.16);
+    tl.to("#s5-btn",   { opacity: 0, y: -14, scale: 0.95, duration: 0.6, ease: "power2.in" }, fadeOut + 0.24);
+    tl.to("#s5-glow",  { opacity: 0, duration: 1.0, ease: "power2.in" }, fadeOut + 0.3);
+    tl.to("#s5", { backgroundColor: "#000000", duration: 0.9, ease: "power2.in" }, fadeOut + 0.5);
+
+    window.__timelines["main"] = tl;
+  </script>
+</body>
+</html>
